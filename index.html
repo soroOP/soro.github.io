@@ -1,47 +1,183 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Sourav's Portfolio</title>
-  <style>
-    body{
-      font-family: Arial;
-      background:#111;
-      color:white;
-      text-align:center;
-      padding:50px;
-    }
+<title>Sourav Saikia</title>
 
-    h1{
-      color:#00ffcc;
-    }
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
 
-    section{
-      margin:40px;
-    }
-  </style>
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+background:black;
+overflow-x:hidden;
+}
+
+/* gradient animation */
+
+body{
+background: linear-gradient(-45deg,#0f0f0f,#111,#1f1f1f,#000);
+background-size:400% 400%;
+animation:bgMove 12s infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+
+header{
+text-align:center;
+padding:120px 20px;
+}
+
+h1{
+font-size:60px;
+color:#00ffcc;
+text-shadow:0 0 20px #00ffcc;
+}
+
+/* project cards */
+
+.projects{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+padding:50px;
+}
+
+.card{
+width:260px;
+padding:25px;
+background:#111;
+border-radius:15px;
+transition:0.4s;
+border:1px solid #00ffcc33;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 10px 40px #00ffcc55;
+}
+
+/* neon button */
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+background:#00ffcc;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+box-shadow:0 0 20px #00ffcc,0 0 40px #00ffcc;
+transform:scale(1.1);
+}
+
+/* visualizer */
+
+.visualizer{
+width:300px;
+height:80px;
+display:flex;
+align-items:flex-end;
+gap:4px;
+margin:auto;
+}
+
+.bar{
+width:10px;
+background:#00ffcc;
+animation:music 1s infinite;
+}
+
+.bar:nth-child(2){animation-delay:0.1s}
+.bar:nth-child(3){animation-delay:0.2s}
+.bar:nth-child(4){animation-delay:0.3s}
+.bar:nth-child(5){animation-delay:0.4s}
+
+@keyframes music{
+0%{height:10px}
+50%{height:70px}
+100%{height:10px}
+}
+
+</style>
 </head>
 
 <body>
 
+<!-- particles background -->
+<div id="particles-js"></div>
+
+<header data-aos="fade-down">
+
 <h1>Sourav Saikia</h1>
-<p>Musician | Drum Learner | Creator</p>
+<p>Musician • Drum Learner • Creator</p>
 
-<section>
-<h2>About Me</h2>
-<p>Hello! I'm Sourav and this is my portfolio website.</p>
+<button>My Work</button>
+
+</header>
+
+<section class="projects">
+
+<div class="card" data-aos="fade-up">
+<h2>Music Beats</h2>
+<p>Hip Hop & R&B production</p>
+</div>
+
+<div class="card" data-aos="fade-up" data-aos-delay="200">
+<h2>Drumming</h2>
+<p>Learning advanced grooves</p>
+</div>
+
+<div class="card" data-aos="fade-up" data-aos-delay="400">
+<h2>Web Projects</h2>
+<p>Creative web development</p>
+</div>
+
 </section>
 
-<section>
-<h2>Projects</h2>
-<p>Music Beats</p>
-<p>Drum Covers</p>
-<p>Learning Web Development</p>
-</section>
+<h2 style="text-align:center">Music Visualizer</h2>
 
-<section>
-<h2>Contact</h2>
-<p>Email: your@email.com</p>
-</section>
+<div class="visualizer">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div>
+
+<!-- scripts -->
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<script>
+particlesJS("particles-js",{
+
+particles:{
+number:{value:80},
+size:{value:3},
+move:{speed:2},
+line_linked:{enable:true},
+color:{value:"#00ffcc"}
+}
+
+});
+</script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+AOS.init();
+</script>
 
 </body>
 </html>
